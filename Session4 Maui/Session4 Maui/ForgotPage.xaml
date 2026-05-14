@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Session4_Maui.ForgotPage"
+             Title="Forgot">
+
+    <Grid RowDefinitions="auto, auto" RowSpacing="20" Padding="20,150">
+        <Border StrokeThickness="2" Padding="20" Grid.Row="0">
+            <Grid RowDefinitions="auto, auto, auto, auto, auto, auto, auto" 
+              ColumnDefinitions="auto, *" ColumnSpacing="20" RowSpacing="10">
+                
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="Email Address:"/>
+                <Entry
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    x:Name="email"/>
+
+                <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2" HorizontalOptions="Center">
+                <Button
+                    WidthRequest="120"
+                    Text="Verify Email"
+                    x:Name="verifyEmail"
+                    Clicked="VerifyEmail_Clicked"/>
+                </HorizontalStackLayout>
+
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="Security Question:"
+                    x:Name="LabelQues"
+                    IsVisible="False"/>
+                <Entry
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    VerticalOptions="Center"
+                    x:Name="secuAns"
+                    IsReadOnly="True"
+                    IsVisible="False"/>
+
+                <Label
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="Security Answer:"
+                    x:Name="LabelAns"
+                    IsVisible="False"/>
+                <Entry
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    x:Name="ans"
+                    IsVisible="False"/>
+
+                <HorizontalStackLayout Grid.Row="4" Grid.ColumnSpan="2" 
+                                       Spacing="30" HorizontalOptions="Center" IsVisible="False">
+                <Button
+                    WidthRequest="120"
+                    Text="Verify Answer"
+                    x:Name="verifyAns"
+                    Clicked="VerifyAns_Clicked"/>
+
+                <Button
+                    WidthRequest="120"
+                    Text="Cancel"
+                    x:Name="cancel"
+                    Clicked="Cancel_Clicked"/>
+                </HorizontalStackLayout>
+
+                <Label
+                    Grid.Row="5"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="Password:"
+                    x:Name="LabelPass"
+                    IsVisible="False"/>
+                <Entry
+                    Grid.Row="5"
+                    Grid.Column="1"
+                    x:Name="pass"
+                    IsPassword="True"
+                    IsVisible="False"/>
+
+                <Label
+                    Grid.Row="6"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="Confirm Password:"
+                    x:Name="LabelCon"
+                    IsVisible="False"/>
+                <Entry
+                    Grid.Row="6"
+                    Grid.Column="1"
+                    x:Name="conPass"
+                    IsPassword="True"
+                    IsVisible="False"/>
+            </Grid>
+        </Border>
+        
+        <Button
+            Grid.Row="1"
+            WidthRequest="150"
+            Text="Reset Password"
+            x:Name="reset"
+            Clicked="Reset_Clicked"
+            IsVisible="False"/>
+    </Grid>
+</ContentPage>

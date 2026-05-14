@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Session4_Maui.LoginPage"
+             Title="Login">
+
+    <Grid RowDefinitions="auto, auto, auto, auto ,auto" RowSpacing="20" Padding="20,150">
+        <Border StrokeThickness="2" Padding="20" Grid.Row="0">
+            <Grid RowDefinitions="auto, auto" 
+                  ColumnDefinitions="auto, *" ColumnSpacing="20" RowSpacing="10">
+                
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="Email Address:"/>
+                <Entry
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    x:Name="email"/>
+
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    VerticalOptions="Center"
+                    Text="Password:"/>
+                <Entry
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    x:Name="pass"
+                    IsPassword="True"/>
+            </Grid>
+            </Border>
+    <Button
+        Grid.Row="1"
+        Grid.Column="0"
+        WidthRequest="150"
+        Text="Login"
+        Clicked="Login_Clicked"/>
+    
+    <Button
+        Grid.Row="2"
+        Grid.Column="0"
+        WidthRequest="150"
+        Text="Create Account"
+        Clicked="Create_Clicked"/>
+    
+    <Button
+        Grid.Row="3"
+        Grid.Column="0"
+        WidthRequest="150"
+        Text="Forgot Password"
+        Clicked="Forgot_Clicked"/>
+    </Grid>
+</ContentPage>

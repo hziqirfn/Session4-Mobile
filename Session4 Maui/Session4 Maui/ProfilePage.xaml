@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Session4_Maui.ProfilePage"
+             Title="Profile">
+
+    <ScrollView Orientation="Horizontal">
+        <VerticalStackLayout Padding="15" Spacing="10">
+            <Border StrokeThickness="2" Padding="20">
+                <Grid RowDefinitions="auto, auto, auto, auto, auto, auto" 
+                          ColumnDefinitions="auto, auto, auto" ColumnSpacing="10">
+                    <Label
+                        Grid.Row="0"
+                        VerticalOptions="Center"
+                        Text="First Name:"/>
+                    <Entry
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        x:Name="first"
+                        WidthRequest="150"
+                        Text="{Binding FirstName}"/>
+
+                    <Label
+                        Grid.Row="1"
+                        VerticalOptions="Center"
+                        Text="Last Name:"/>
+                    <Entry
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        WidthRequest="150"
+                        x:Name="last"
+                        Text="{Binding LastName}"/>
+
+                    <Label
+                        Grid.Row="2"
+                        VerticalOptions="Center"
+                        Text="Email Address:"/>
+                    <Entry
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        WidthRequest="150"
+                        x:Name="email"
+                        Text="{Binding Email}"/>
+
+                    <Label
+                        Grid.Row="3"
+                        VerticalOptions="Center"
+                        Text="Phone Number:"/>
+                    <Entry
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        WidthRequest="150"
+                        x:Name="number"
+                        Text="{Binding PhoneNumber, FallbackValue=''}"/>
+
+                    <VerticalStackLayout Grid.Column="2" Grid.RowSpan="3" Spacing="10">
+                        <Border StrokeThickness="2">
+                            <Image
+                                Aspect="AspectFill" 
+                                HeightRequest="100"
+                                WidthRequest="100"/>
+                        </Border>
+                        <Button
+                            Text="Upload"
+                            Clicked="Upload_Clicked"/>
+                    </VerticalStackLayout>
+
+                    <HorizontalStackLayout Grid.Row="4" Grid.ColumnSpan="3">
+                        <Label
+                            Grid.Column="0"
+                            VerticalOptions="Center"
+                            Text="Preferred Delivery:"/>
+                        <RadioButton
+                            Grid.Column="1"
+                            GroupName="Prefer"
+                            Value="Pickup"/>
+                        <Label
+                            Grid.Column="2"
+                            VerticalOptions="Center"
+                            Text="Pickup"/>
+                        <RadioButton
+                            Grid.Column="3"
+                            GroupName="Prefer"
+                            Value="Delivery"/>
+                        <Label
+                            Grid.Column="3"
+                            VerticalOptions="Center"
+                            Text="Delivery"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Grid.Row="5" Grid.ColumnSpan="2">
+                        <CheckBox
+                        x:Name="subs"
+                        IsChecked="{Binding MailingListSubscription}"/>
+                        <Label
+                        Grid.Column="1"
+                        VerticalOptions="Center"
+                        Text="Subscribe to Mailing List"/>
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+
+            <Label Text="Address Management:"/>
+            <Border StrokeThickness="2" Padding="10">
+                <CollectionView x:Name="AddressList" EmptyView="No Address Found">
+                    <CollectionView.Header>
+                        <Button Text="+"/>
+                    </CollectionView.Header>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid RowDefinitions="auto, auto" ColumnDefinitions="auto, *">
+
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Text="{Binding Label}"/>
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Text="{Binding Address1}"/>
+                                
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+
+            <Label
+            Grid.Row="2"
+            Text="Order History:"/>
+            <Border StrokeThickness="2" Padding="10">
+                <CollectionView x:Name="OrderList" EmptyView="No Order Found">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout>
+
+                                <Label Text="{Binding TransactionId}"/>
+                                <Label Text="{Binding OrderDate}"/>
+                                <Label Text="{Binding TotalAmount}"/>
+                                <Label Text="{Binding Status}"/>
+
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
