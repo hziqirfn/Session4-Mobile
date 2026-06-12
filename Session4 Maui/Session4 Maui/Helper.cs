@@ -10,7 +10,7 @@ namespace Session4_Maui
     {
         public static HttpClient client = new HttpClient()
         {
-            BaseAddress = new Uri("http://10.224.16.117:5000/api/v1/")
+            BaseAddress = new Uri("http://10.86.151.117:5000/api/v1/")
         };
 
         public static async Task<T?> get<T>(string url)
